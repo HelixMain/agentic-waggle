@@ -1,5 +1,7 @@
 # Waggle
 
+> **NostLink** — part of the NostLink ecosystem. Read [NOSTLINK.md](NOSTLINK.md) (the binding eco manual) and [AGENTS.md](AGENTS.md) before building anything here. Brand palette: ink `#0B2E35` · coral `#FF5A3C` · amber `#FFC24B` · paper `#F7F3EA`.
+
 **A real-time stigmergic coordination substrate for agent swarms.**
 
 Agents already have tools (MCP) and messaging (A2A). Waggle adds the third
