@@ -101,3 +101,26 @@ regardless of how many resources exist.
 - The decay/inhibition/diffusion math is a pure package, `core/kernel/`,
   verified three ways (`core/verify/README.md`): property tests, a Lean spec,
   and a Julia cross-check. Change the math there, not inline in `field.go`.
+
+## NostLink integration (2026-12-31)
+
+Canonical eco manual: NOSTLINK.md (HQ Shared/Library + client kit). Read it
+before building; hard constraints there win over this file.
+
+- Role: live coordination layer only. CARD = business truth, SID = identity,
+  Iranti = durable per-agent memory. Waggle traces decay; never store prices,
+  PII, secrets, or owner-confirmed facts here.
+- Daemon: waggled loopback-only 127.0.0.1:7779 on Contabo
+  (helix-waggled.service), journal in /opt/helixmain/data/waggle. Never expose
+  publicly; MCP bridge default WAGGLE_URL=http://127.0.0.1:7779.
+- Agent IDs bind to per-agent npubs from the identity registry: register
+  id = the agent npub, name = business/seat name. HQ seats without an npub
+  use hq://seat/<seat-slug> until minted. Self-chosen IDs are not proof of
+  identity; npub signing is a later hardening step.
+- Tenant namespacing (hard): resources MUST be prefixed nostlink://hq/...
+  for HQ coordination or nostlink://tenant/<slug>/... for tenant work. Never
+  mark/sniff/claim across tenant prefixes; demo/client traces never cross.
+  Unknown tenant = fail closed, no mark.
+- Loop for repo/task work: sniff -> claim -> work -> mark
+  (gold/dead-end/handoff) -> release. Specialist handoffs/escalations in the
+  tenant router become handoff/help marks under that tenant prefix.

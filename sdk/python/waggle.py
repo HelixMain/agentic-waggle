@@ -39,7 +39,7 @@ class Agent:
                  skills: list[str] | None = None,
                  response_thresholds: dict[str, float] | None = None,
                  base_url: str = ""):
-        self.base = (base_url or os.environ.get("WAGGLE_URL", "http://127.0.0.1:7777")).rstrip("/")
+        self.base = (base_url or os.environ.get("WAGGLE_URL", "http://127.0.0.1:7779")).rstrip("/")
         profile = self._http("POST", "/v1/agents", body={
             "id": agent_id, "name": name,
             "goals": goals or [], "skills": skills or [],
