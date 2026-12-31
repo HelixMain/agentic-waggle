@@ -10,7 +10,7 @@ Register with Claude Code:
     claude mcp add waggle -- python3 mcp/waggle_mcp.py
 
 Environment:
-    WAGGLE_URL    substrate base URL (default http://127.0.0.1:7777)
+    WAGGLE_URL    substrate base URL (default http://127.0.0.1:7779)
     WAGGLE_AGENT  default agent identity for tool calls
 """
 
@@ -21,7 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-BASE = os.environ.get("WAGGLE_URL", "http://127.0.0.1:7777").rstrip("/")
+BASE = os.environ.get("WAGGLE_URL", "http://127.0.0.1:7779").rstrip("/")
 DEFAULT_AGENT = os.environ.get("WAGGLE_AGENT", "")
 
 PROTOCOL_VERSION = "2024-11-05"
